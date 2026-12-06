@@ -76,6 +76,11 @@ async function exerciseControls() {
   assert.equal((await read(page)).hover, 'Use umbrella on Eel pot');
   await page.keyboard.press('Escape');
   assert.equal((await read(page)).selected, null);
+  await page.mouse.click(405, 650, { button: 'right' });
+  assert.equal((await read(page)).dialogue.speaker, 'Wren');
+  await page.mouse.click(170, 320);
+  await advance(page, 550);
+  assert.equal((await read(page)).dialogue.speaker, 'Pell');
   await click(page, 820, 219, { button: 'right' });
   await page.keyboard.press('Space');
   let state = await read(page);

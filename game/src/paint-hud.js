@@ -95,14 +95,15 @@ export function speechRect(line, player, paid) {
   if (!line) return null;
   if (line.speaker === 'Corwick') return [879, 196, 356, 103];
   if (line.speaker === 'Pell') return paid ? [902, 41, 199, 80] : [211, 167, 174, 80];
-  return [Math.max(26, Math.min(870, player.x - 203)), 246, 383, 104];
+  if (player.x > 790) return [884, 56, 370, 104];
+  return [Math.max(26, Math.min(260, player.x - 175)), 126, 383, 104];
 }
 
 export function drawSpeechBubble(g, line, player, paid) {
   const rect = speechRect(line, player, paid);
   if (!rect) return;
   const [x, y, w, h] = rect;
-  const anchor = line.speaker === 'Corwick' ? 74 : line.speaker === 'Pell' ? 28 : w / 2;
+  const anchor = line.speaker === 'Corwick' ? 74 : line.speaker === 'Pell' ? 28 : Math.max(22, Math.min(w - 22, player.x - x));
   const ink = line.speaker === 'Wren' ? '#e9bb7d' : line.speaker === 'Pell' ? '#cdd4c3' : '#f2ca99';
   const bg = '#202b38f7';
   const rule = '#d4ac858f';
